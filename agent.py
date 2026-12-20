@@ -4,7 +4,7 @@ Takes a security alert, enriches it, scores it, recommends action.
 All data is synthetic. No real customer data.
 """
 import json
-from datetime import datetime
+from datetime import datetime, UTC
 
 # --- Tools (in ADK these become function tools) ---
 
@@ -42,7 +42,7 @@ def triage_alert(alert: dict) -> dict:
     rec = recommend_action(severity)
     result = {
         "alert_id": alert["alert_id"],
-        "timestamp": datetime.utcnow().isoformat(),
+        "timestamp": datetime.now(UTC).isoformat(),
         "severity": severity,
         "enrichment": enrichment,
         **rec,
